@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Agenda de Tarefas</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script>
+        /* Exercício 1 */
+        window.onload = inicio;
+
+        function inicio() {
+            document.getElementById('tarefas').addEventListener('input', processarTarefas);
+        }
+
+        function processarTarefas() {
+            let texto = document.getElementById('tarefas').value;
+            let linhas = texto.split('\n');
+            let saida = document.getElementById('lista_tarefas');
+            saida.innerHTML = '';
+
+            linhas.forEach(function (linha) {
+                if (linha.trim() === '') return;
+
+                let elemento = document.createElement('div');
+                elemento.style.display = 'flex';
+                elemento.style.alignItems = 'center';
+                elemento.style.gap = '8px';
+                elemento.style.margin = '5px 0';
+
+                if (linha.startsWith('.')) {
+                    let textoLimpo = linha.replace('.', '').trim();
+                    elemento.innerHTML = `<span class="material-symbols-outlined">check_box_outline_blank</span> <span>${textoLimpo}</span>`;
+                } else if (linha.startsWith('x')) {
+                    let textoLimpo = linha.replace('x', '').trim();
+                    elemento.innerHTML = `<span class="material-symbols-outlined">check_box</span> <span>${textoLimpo}</span>`;
+                } else if (linha.startsWith('-')) {
+                    let textoLimpo = linha.replace('-', '').trim();
+                    elemento.innerHTML = `<span><del>${textoLimpo}</del></span>`;
+                } else if (linha.startsWith('_')) {
+                    let textoLimpo = linha.replace('_', '').trim();
+                    elemento.innerHTML = `<span><em>${textoLimpo}</em></span>`;
+                } else {
+                    elemento.innerHTML = `<span>${linha}</span>`;
+                }
+
+                saida.appendChild(elemento);
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Minha Agenda de Tarefas</h1>
+    <textarea id="tarefas" rows="10" cols="50" placeholder="Digite suas tarefas...&#10;. Estudar para prova&#10;x Ir ao dentista&#10;- Viajar amanhã&#10;_ Gostei da camisa"></textarea>
+    <div id="lista_tarefas" style="margin-top: 20px;"></div>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2 - Identificar Telefone</title>
+    <script>
+        /* Exercício 2 */
+        window.onload = inicio;
+
+        function inicio() {
+            document.getElementById('btn_processar').addEventListener('click', destacarTelefone);
+        }
+
+        function destacarTelefone() {
+            let texto = document.getElementById('texto_entrada').value;
+            let expressao = /\d{5}-\d{4}/g;
+            
+            let textoMarcado = texto.replace(expressao, "<strong>$&</strong>");
+            
+            document.getElementById('saida').innerHTML = textoMarcado;
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Identificador de Telefone (99999-9999)</h1>
+    <textarea id="texto_entrada" rows="6" cols="60" placeholder="Digite um texto contendo telefones, ex: Ligue para 98765-4321 falar com João ou no 91234-5678."></textarea>
+    <br><br>
+    <button id="btn_processar">Identificar Telefone</button>
+    <h3>Resultado:</h3>
+    <div id="saida" style="border: 1px solid #ccc; padding: 10px; width: 490px; min-height: 50px; background-color: #f9f9f9;"></div>
+</body>
+
+</html>
